@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    environment:
+      GREETING: "${GREETING:-test}"
+    ports:
+      - "${APP_PORT:-18080}:8000"
+    volumes:
+      - sqlite-data:/data
+
+volumes:
+  sqlite-data:
